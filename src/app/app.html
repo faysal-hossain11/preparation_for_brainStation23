@@ -1,42 +1,49 @@
-<div style="padding: 20px; font-family: Arial, sans-serif;">
-  <h2>🛒 Angular Signals Live Practice</h2>
-  <hr>
+<div>
+  <div>
+    <div style="padding: 20px; font-family: Arial, sans-serif;">
+      <h2>🛒 Angular Signals Live Practice</h2>
+      <hr>
 
-  <!-- প্রোডাক্ট লিস্ট -->
-  <h3>Products Available:</h3>
-  <ul>
-    @for (product of products(); track product.id) {
-      <li>
-        {{ product.name }} - ${{ product.price }} 
-        <button (click)="addToCart(product)">Add to Cart</button>
-      </li>
-    }
-  </ul>
+      <!-- প্রোডাক্ট লিস্ট -->
+      <h3>Products Available:</h3>
+      <ul>
+        @for (product of products(); track product.id) {
+        <li>
+          {{ product.name }} - ${{ product.price }}
+          <button (click)="addToCart(product)">Add to Cart</button>
+        </li>
+        }
+      </ul>
 
-  <hr>
+      <hr>
 
-  <!-- কার্ট সেকশন -->
-  <h3>Your Cart (Items: {{ cartCount() }})</h3>
-  @if (cart().length === 0) {
-    <p>Your cart is empty.</p>
-  } @else {
-    <ul>
-      @for (item of cart(); track $index) {
+      <!-- কার্ট সেকশন -->
+      <h3>Your Cart (Items: {{ cartCount() }})</h3>
+      @if (cart().length === 0) {
+      <p>Your cart is empty.</p>
+      } @else {
+      <ul>
+        @for (item of cart(); track $index) {
         <li>
           {{ item.name }} - ${{ item.price }}
           <button (click)="removeFromCart(item.id)">Remove</button>
         </li>
+        }
+      </ul>
+
+      <!-- কুপন ও প্রাইস সেকশন -->
+      <div>
+        <button (click)="toggleCoupon()">
+          {{ couponApplied() ? 'Remove 10% Coupon' : 'Apply 10% Coupon' }}
+        </button>
+      </div>
+
+      <p><b>Subtotal:</b> ${{ subTotal() }}</p>
+      <p><b>Total Price (with discount):</b> <span style="color: green; font-size: 18px;">${{ totalPrice() }}</span></p>
       }
-    </ul>
-
-    <!-- কুপন ও প্রাইস সেকশন -->
-    <div>
-      <button (click)="toggleCoupon()">
-        {{ couponApplied() ? 'Remove 10% Coupon' : 'Apply 10% Coupon' }}
-      </button>
     </div>
-
-    <p><b>Subtotal:</b> ${{ subTotal() }}</p>
-    <p><b>Total Price (with discount):</b> <span style="color: green; font-size: 18px;">${{ totalPrice() }}</span></p>
-  }
+  </div>
+  <div>
+    <app-variable></app-variable>
+  </div>
 </div>

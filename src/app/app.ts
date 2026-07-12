@@ -1,5 +1,6 @@
 import { Component, computed, effect, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Variable } from './components/variable/variable';
 
 interface Product {
   id: number,
@@ -9,7 +10,7 @@ interface Product {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Variable],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
