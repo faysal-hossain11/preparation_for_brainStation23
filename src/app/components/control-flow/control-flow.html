@@ -1,0 +1,8 @@
+<div>
+    <input [(ngModel)]="isPromoCode" type="checkbox">
+    @if(isPromoCode){
+        <input type="text" placeholder="Enter your code">
+    } @else {
+        <p>Not need to the code</p>
+    }
+</div>

@@ -1,1 +1,14 @@
 <p>data-buinding works!</p>
+<select [(ngModel)]="selecedValue">
+    <option >mobile</option>
+    <option >laptop</option>
+    <option >telphone</option>
+    <option >headphone</option>
+</select>
+
+<input type="text" [(ngModel)]="selecedValue">
+
+<div>
+    <input type="checkbox" [(ngModel)]="checked">
+    <span>{{checked}}</span>    
+</div>
