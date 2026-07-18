@@ -11,7 +11,7 @@ interface Product {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet, Variable, FormsModule],
+  imports: [RouterOutlet, ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

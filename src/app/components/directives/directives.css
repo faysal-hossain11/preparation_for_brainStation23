@@ -1,0 +1,8 @@
+.main_div {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    background: rgb(35, 32, 32);
+    color: white;
+}
