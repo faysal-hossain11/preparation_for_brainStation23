@@ -5,12 +5,18 @@ import { Contact } from './components/contact/contact';
 import { NotFound } from './components/not-found/not-found';
 import { ControlFlow } from './components/control-flow/control-flow';
 import { Directives } from './components/directives/directives';
+import { App } from './app';
+import { ShoppingCart } from './components/shopping-cart/shopping-cart';
 
 export const routes: Routes = [
+    // {
+    //     path: '',
+    //     redirectTo: 'directives',
+    //     pathMatch: 'full'
+    // },
     {
-        path: '',
-        redirectTo: 'directives',
-        pathMatch: 'full'
+        path: '/',
+        component: App
     },
     {
         path: 'variable',
@@ -31,6 +37,10 @@ export const routes: Routes = [
     {
         path: 'directives',
         component: Directives
+    },
+    {
+        path: 'shop',
+        component: ShoppingCart
     },
     {
         path: '**',

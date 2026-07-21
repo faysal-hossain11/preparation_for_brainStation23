@@ -1,0 +1,34 @@
+<h2>🛒 Shopping Cart (Signals Demo)</h2>
+
+<ul>
+    @for(item of cartItems(); track item.id) {
+    <li>
+        <strong>{{ item.name }}</strong> - ${{ item.price }}
+        (Qty: {{ item.quantity }})
+        <button (click)="increaseQty(item.id)">+</button>
+        <button (click)="decreaseQty(item.id)">-</button>
+    </li>
+    }
+</ul>
+
+<hr />
+
+<div>
+    <p>Subtotal: ${{ subTotal() }}</p>
+    <p>Discount (10% over $100): -${{ discount() }}</p>
+    <p>Tax (5%): +${{ tax() }}</p>
+    <h3>Grand Total: ${{ grandTotal() }}</h3>
+</div>
+
+<div>
+    <label>
+        Coupon Code:
+        <input #couponInput placeholder="Enter SAVE10" />
+        <button (click)="applyCoupon(couponInput.value)">Apply</button>
+    </label>
+    @if (hasCouponApplied()) {
+    <p style="color: green;">
+        🎉 Coupon 'SAVE10' Applied (Extra $10 OFF)
+    </p>
+    }
+</div>
